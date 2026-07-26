@@ -1,0 +1,11 @@
+# TODO: change when VPS is ready
+spring:
+  datasource:
+    url: jdbc:postgresql://TODO_HOST:5432/incident_db
+    username: TODO_USER
+    password: TODO_PASS
+  rabbitmq:
+    host: TODO_HOST
+    port: 5672
+    username: TODO_USER
+    password: TODO_PASS
