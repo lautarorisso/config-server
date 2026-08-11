@@ -5,15 +5,15 @@ spring:
   application:
     name: notification-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/notification_db
+    url: jdbc:postgresql://homelab:5432/notification_db
     username: postgres
     password: postgres
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
   rabbitmq:
-    host: localhost
+    host: homelab
     port: 5672
     username: guest
     password: guest
@@ -21,7 +21,7 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://discovery-service:8761/eureka/
 
 management:
   endpoints:
