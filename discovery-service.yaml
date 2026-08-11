@@ -4,15 +4,6 @@ server:
 spring:
   application:
     name: discovery-service
-  datasource:
-    url: jdbc:postgresql://localhost:5432/discovery_db
-    username: postgres
-    password: postgres
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
 
 eureka:
   client:
