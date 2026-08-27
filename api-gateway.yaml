@@ -10,9 +10,24 @@ spring:
         webflux:
           routes:
             - id: discovery-service
-              uri: http://${DISCOVERY_HOST:localhost}:8761
+              uri: http://${DISCOVERY_HOST:discovery-service}:8761
               predicates: Path=/eureka/web**
               filters: SetPath=/eureka/web
+            - id: incident-service-docs
+              uri: lb://incident-service
+              predicates: Path=/api/incidents/v3/api-docs/**
+              filters:
+                - RewritePath=/api/incidents(?<segment>.*), /$\{segment}
+            - id: notification-service-docs
+              uri: lb://notification-service
+              predicates: Path=/api/notifications/v3/api-docs/**
+              filters:
+                - RewritePath=/api/notifications(?<segment>.*), /$\{segment}
+            - id: user-service-docs
+              uri: lb://user-service
+              predicates: Path=/api/users/v3/api-docs/**
+              filters:
+                - RewritePath=/api/users(?<segment>.*), /$\{segment}
             - id: incident-service
               uri: lb://incident-service
               predicates: Path=/api/incidents/**
@@ -44,7 +59,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://homelab:18080/realms/ims
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:18080/realms/ims}
 
 eureka:
   instance:
@@ -58,3 +73,41 @@ management:
     web:
       exposure:
         include: health,info
+
+app:
+  rate-limit:
+    limit-for-period: 10
+    refresh-period: 5s
+
+scalar:
+  enabled: true
+  path: /scalar
+  sources:
+    - title: API Gateway
+      url: /v3/api-docs
+      default: true
+    - title: Incident Service
+      url: /api/incidents/v3/api-docs
+    - title: User Service
+      url: /api/users/v3/api-docs
+    - title: Notification Service
+      url: /api/notifications/v3/api-docs
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 30s
+        failureRateThreshold: 50
+    instances:
+      incident-service:
+        baseConfig: default
+      notification-service:
+        baseConfig: default
+      user-service:
+        baseConfig: default

@@ -4,21 +4,37 @@ server:
 spring:
   application:
     name: notification-service
-  datasource:
-    url: jdbc:postgresql://homelab:5432/notification_db
-    username: postgres
-    password: postgres
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: false
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_HOST:mongo}:27017/notification_db
   rabbitmq:
-    host: homelab
+    host: ${RABBITMQ_HOST:rabbitmq}
     port: 5672
-    username: guest
-    password: guest
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+notification:
+  email:
+    from: ${NOTIFICATION_EMAIL_FROM:no-reply@ims.local}
+    enabled: ${NOTIFICATION_EMAIL_ENABLED:true}
 
 eureka:
+  instance:
+    hostname: discovery-service
   client:
     service-url:
       defaultZone: http://discovery-service:8761/eureka/

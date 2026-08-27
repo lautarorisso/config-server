@@ -5,20 +5,26 @@ spring:
   application:
     name: incident-service
   datasource:
-    url: jdbc:postgresql://homelab:5432/incident_db
-    username: postgres
-    password: postgres
+    url: jdbc:postgresql://${POSTGRES_HOST:postgres}:5432/incident_db
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
   rabbitmq:
-    host: homelab
+    host: ${RABBITMQ_HOST:rabbitmq}
     port: 5672
-    username: guest
-    password: guest
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
 
 eureka:
+  instance:
+    hostname: discovery-service
   client:
     service-url:
       defaultZone: http://discovery-service:8761/eureka/
