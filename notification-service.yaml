@@ -4,6 +4,11 @@ server:
 spring:
   application:
     name: notification-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:18080/realms/ims}
   data:
     mongodb:
       uri: mongodb://${MONGO_HOST:mongo}:27017/notification_db
