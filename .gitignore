@@ -34,3 +34,6 @@ target/
 # IntelliJ IDEA
 .idea/
 *.iml
+
+# Local AI tooling cache
+.atl/
